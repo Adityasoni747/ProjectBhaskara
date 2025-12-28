@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Bhaskara | Aditya Soni</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        /* --- Sci-Fi Theme Settings --- */
+        :root {
+            --neon: #00f3ff;  /* Cyan Color */
+            --bg: #050505;    /* Deep Black */
+            --glass: rgba(0, 20, 30, 0.9);
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px; /* Digital Grid */
+            min-height: 100vh;
+        }
+
+        /* 1. STARTUP SCREEN STYLE */
+        #splash {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 9999;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            transition: opacity 1s ease-out;
+        }
+        .splash-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5em; color: var(--neon);
+            text-shadow: 0 0 20px var(--neon);
+            animation: pulse 2s infinite;
+        }
+        .splash-sub {
+            margin-top: 15px; font-size: 1.2em; color: #fff;
+            border: 1px solid var(--neon); padding: 5px 15px;
+        }
+        @keyframes pulse { 0% { opacity: 0.8; } 50% { opacity: 1; } 100% { opacity: 0.8; } }
+
+        /* 2. MAIN INTERFACE */
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            background: var(--glass);
+            border: 1px solid var(--neon);
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.15);
+        }
+
+        h1 { 
+            font-family: 'Orbitron', sans-serif; 
+            text-align: center; color: var(--neon);
+            margin-bottom: 5px; letter-spacing: 2px;
+        }
+        .subtitle {
+            text-align: center; font-size: 0.8em; color: #aaa; margin-bottom: 30px;
+        }
+
+        label { color: var(--neon); display: block; margin-top: 15px; }
+        
+        input, select {
+            width: 100%; box-sizing: border-box;
+            padding: 12px; margin-top: 5px;
+            background: #000; border: 1px solid #444;
+            color: white; font-family: 'Share Tech Mono', monospace; font-size: 1.1em;
+            outline: none; transition: 0.3s;
+        }
+        input:focus, select:focus { border-color: var(--neon); box-shadow: 0 0 10px rgba(0,243,255,0.3); }
+
+        button {
+            width: 100%; margin-top: 25px; padding: 15px;
+            background: transparent; border: 2px solid var(--neon);
+            color: var(--neon); font-family: 'Orbitron', sans-serif;
+            font-size: 1.2em; cursor: pointer; text-transform: uppercase;
+            transition: 0.3s;
+        }
+        button:hover { background: var(--neon); color: black; box-shadow: 0 0 25px var(--neon); }
+
+        /* RESULT BOX */
+        .result-box {
+            margin-top: 25px; padding: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border-left: 3px solid var(--neon);
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center; margin-top: 40px; font-size: 0.8em; color: #666;
+            margin-bottom: 20px;
+        }
+        .dev-tag { color: var(--neon); font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+    <div id="splash">
+        <div class="splash-title">PROJECT BHASKARA</div>
+        <div class="splash-sub">INITIALIZING SYSTEM...</div>
+        <br>
+        <div style="color: white; font-size: 0.9em; font-family: monospace;">
+            DEVELOPER: ADITYA SONI | CLASS 12
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>BHASKARA AI</h1>
+        <div class="subtitle">CALCULUS & TRIGONOMETRY ENGINE</div>
+
+        <form action="/" method="post">
+            <label>ENTER PROBLEM (Formula):</label>
+            <input type="text" name="expression" placeholder="e.g. sin(x) + x^2" value="{{ input_expr }}" required autocomplete="off">
+
+            <label>SELECT OPERATION:</label>
+            <select name="operation">
+                <option value="diff">AVKALAN (Differentiation d/dx)</option>
+                <option value="integrate">SAMAKALAN (Integration ∫)</option>
+                <option value="trig">TRIGONOMETRY (Simplify)</option>
+            </select>
+
+            <button type="submit">SOLVE PROBLEM</button>
+        </form>
+
+        {% if error %}
+            <p style="color: #ff3333; text-align: center;">⚠️ {{ error }}</p>
+        {% endif %}
+
+        {% if solution %}
+            <div class="result-box">
+                <div style="font-size: 0.8em; color: var(--neon); margin-bottom: 10px;">COMPUTATION RESULT >></div>
+                <div style="font-size: 1.4em; overflow-x: auto;">
+                    $$ {{ latex_sol }} $$
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="footer">
+        PROJECT ID: CLASS_12_MATHS<br>
+        DESIGNED & CODED BY <span class="dev-tag">ADITYA SONI</span>
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const splash = document.getElementById('splash');
+                splash.style.opacity = '0'; // Dheere se gayab hoga
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                }, 1000);
+            }, 3000); // 3 Second tak dikhega
+        });
+    </script>
+</body>
+</html>
